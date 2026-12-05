@@ -15,9 +15,10 @@ Rules:
 - Depends on `backbone-accounting` for the chart-dataset vocabulary ONLY.
   Do not add a dependency on `backbone-tax`: the host maps `TaxTemplateDef`
   onto tax commands, keeping this edge minimal and one-directional.
-- Version bumps follow the workspace tag train; the released `Cargo.toml` pins
-  `backbone-accounting` by git tag (a sibling `../backbone-accounting` path dep
-  is acceptable while developing, and must be flipped back before tagging).
+- `backbone-accounting` is a crates.io dependency; keep its version in lockstep
+  with the one the consuming app pins (a drift splits the graph into two
+  accounting copies and type-errors at the host). A local path dep is for
+  development only and never committed.
 
 <!-- rust-rules:start (one identical copy in every Rust repo; full text: metaphora docs/handbook/rust-rules.md) -->
 ## Rust rules (NS01 to NS12)
